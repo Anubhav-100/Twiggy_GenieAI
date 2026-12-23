@@ -1,0 +1,17 @@
+[project]
+name = "twiggy-genieai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Anubhav Kumar Kesharwani", email = "136356588+Anubhav-100@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+twiggy-genieai = "twiggy_genieai:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
