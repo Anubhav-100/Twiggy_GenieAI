@@ -12,7 +12,7 @@ Owns persistent commerce data and business rules:
 - confirmation records
 - eligibility and safety validation
 
-Recommended implementation: FastAPI + SQLAlchemy + PostgreSQL.
+Recommended implementation: FastAPI (`async def` routes) + SQLAlchemy 2.0 Async (`create_async_engine` / `AsyncSession`) + PostgreSQL (`asyncpg`, with `aiosqlite` only if SQLite is used for local dev/testing).
 
 ### B. Twiggy MCP Server
 Exposes the commerce capabilities as MCP tools over Streamable HTTP at `/mcp`.
@@ -22,7 +22,7 @@ Exposes the commerce capabilities as MCP tools over Streamable HTTP at `/mcp`.
 - Returns typed, structured results.
 - Does not duplicate commerce business logic.
 
-Recommended implementation: FastMCP.
+Recommended implementation: FastMCP with `async def` tool handlers and `httpx.AsyncClient` / `AsyncSession`.
 
 ### C. Genie Agent
 A LangGraph-based agent that:
@@ -130,6 +130,8 @@ A monorepo is a recommendation, not a requirement. Keep components independently
 5. Commerce API applies the same authorization and business rules.
 
 ## 5. Design principles
+- **Asynchronous-first I/O**: Use `async`/`await` across all I/O-bound boundaries (database queries via SQLAlchemy `AsyncSession` + `asyncpg`/`aiosqlite`, FastAPI `async def` endpoints, `httpx.AsyncClient` for HTTP/inter-service calls, `async def` MCP tool handlers, LangGraph `ainvoke()`/`astream()`, async LLM calls, SSE streaming, and React async `fetch`/stream consumers).
+- **Do not block the event loop**: Never mix synchronous and asynchronous database sessions, never run blocking DB or sync HTTP calls inside `async def` handlers/tools, and use `async with` for async resource lifecycle management. Keep purely CPU-bound/computational helpers synchronous without unnecessary async wrappers.
 - Single source of truth for commerce state: PostgreSQL and backend services.
 - MCP is an interface, not a second business-logic implementation.
 - LLM output is untrusted input.

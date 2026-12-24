@@ -9,6 +9,7 @@
 - order transition rules
 
 ### API integration tests
+- Use `pytest-asyncio` and `httpx.AsyncClient` (with `ASGITransport`) for asynchronous endpoint and `AsyncSession` database testing.
 - evaluation token creation
 - signup/login/profile
 - restaurant and menu retrieval
@@ -17,6 +18,7 @@
 - tracking/cancellation
 
 ### MCP tests
+- Run asynchronously with `pytest-asyncio` and an async MCP client
 - tool discovery and schemas
 - bearer auth
 - all eight tool calls
@@ -25,6 +27,7 @@
 - real MCP Inspector/client test
 
 ### Agent tests
+- Execute graphs asynchronously via `ainvoke()` / `astream()`
 - direct request to tool flow
 - multi-turn edits
 - ambiguity clarification
@@ -32,11 +35,11 @@
 - prompt-injection resilience
 
 ### Frontend tests
-- streaming display
-- tool trace
+- Async HTTP (`fetch`) and SSE streaming display
+- tool trace and asynchronous tool-call updates
 - cart updates
 - preview/confirmation interaction
-- errors and reconnect behavior
+- order tracking updates and reconnect behavior
 
 ## 2. Local development
 Use separate processes or a documented orchestration command for:

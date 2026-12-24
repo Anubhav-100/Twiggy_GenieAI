@@ -120,9 +120,15 @@ Note: the dataset dish values are `veg`, `egg`, `nonveg`; profile diet values ar
 - One user can have multiple confirmation records.
 - Every dish must reference a valid restaurant. This was verified for all 3,000 dataset rows.
 
-## 5. Required integrity and security behavior
+## 5. Required integrity, async execution, and security behavior
 
-- Use transactions for cart updates, confirmation creation and order placement.
+- **Asynchronous database layer**:
+  - Use SQLAlchemy 2.0's asynchronous engine (`create_async_engine()`) and `async_sessionmaker` producing `AsyncSession` instances.
+  - Use `postgresql+asyncpg://` for PostgreSQL connections (and `sqlite+aiosqlite://` only if SQLite is retained for local development or testing).
+  - Manage session lifecycle with `async with` and FastAPI async dependencies; use `await session.execute(...)`, `await session.commit()`, and `await session.rollback()`.
+  - Configure connection pooling (`pool_pre_ping`, pool sizing where applicable) and dispose the async engine cleanly on application shutdown.
+  - Never mix synchronous (`Session`) and asynchronous (`AsyncSession`) database sessions, and never execute blocking DB calls inside `async def` handlers.
+- Use async transactions (`async with session.begin():`) for cart updates, confirmation creation and order placement.
 - Bind confirmation IDs to the authenticated user and exact cart state/total.
 - Make confirmation IDs unguessable, expiring and single-use.
 - Atomically consume confirmation IDs to prevent replay.

@@ -6,6 +6,7 @@ Use FastMCP (recommended) with the official MCP Python ecosystem. Verify the API
 - Remote endpoint: `/mcp`
 - Transport: Streamable HTTP
 - Authentication: bearer token per user
+- Execution model: Asynchronous-first — define MCP tool handlers with `async def`, use `httpx.AsyncClient` for Commerce API requests or `AsyncSession` for shared async service calls, and avoid any blocking I/O inside tool handlers.
 - All eight tool names below are mandatory and must remain exact.
 
 ## 2. Required tools
@@ -63,7 +64,8 @@ Cancel an eligible order belonging to the authenticated user. Define allowed can
 The LLM must not create or invent confirmation IDs.
 
 ## 6. Testing
-- Test each tool's happy path and invalid inputs.
+- Use `pytest-asyncio` and an async MCP client (`httpx.AsyncClient` / async MCP `ClientSession`) for all tool and transport tests.
+- Test each tool's happy path and invalid inputs asynchronously.
 - Test missing/invalid bearer token.
 - Test cross-user cart/order access.
 - Test all eight tools from MCP Inspector or another real MCP client.

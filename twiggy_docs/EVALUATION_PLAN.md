@@ -17,7 +17,7 @@ python -m evaluations.run --limit 40
 ```
 The exact command can differ, but document it and make it deterministic where possible.
 
-For each intent:
+For each intent (executed asynchronously via `asyncio` with `httpx.AsyncClient` and `ainvoke()` / `astream()`):
 1. Create a fresh user using the intent's profile.
 2. Obtain a bearer token.
 3. Start a clean conversation/session.

@@ -3,7 +3,7 @@
 ## 1. Purpose
 Genie is the user-facing natural-language food-ordering agent. It must use the same MCP tools available to external MCP clients.
 
-Recommended framework: LangGraph.
+Recommended framework: LangGraph using asynchronous execution (`ainvoke()` and `astream()`), asynchronous MCP tool adapters/calls, and asynchronous LLM invocations.
 
 ## 2. Responsibilities
 - Understand food-ordering requests.
@@ -54,7 +54,7 @@ Support requests such as:
 - “What's the total?”
 - “Actually, keep it under ₹250.”
 
-Persist conversation state safely. Store a stable thread/session ID, but never treat it as proof of user identity. Authentication is separate.
+Persist conversation state safely using an async-compatible checkpointer (such as `AsyncPostgresSaver` or `AsyncSqliteSaver`; avoid synchronous `SqliteSaver` in async graph execution). Store a stable thread/session ID, but never treat it as proof of user identity. Authentication is separate.
 
 ## 5. Ask vs act
 Ask one clarification when a required choice or constraint cannot safely be inferred. Do not ask unnecessary questions if the request and profile provide enough information.
@@ -90,3 +90,4 @@ State may include:
 - order ID and status
 
 Do not store secrets or allow the LLM to authoritatively mutate protected state.
+
