@@ -3,7 +3,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from backend.app.api.routes.auth import router as auth_router
+from backend.app.api.routes.cart import router as cart_router
+from backend.app.api.routes.dishes import router as dishes_router
+from backend.app.api.routes.eval import router as eval_router
 from backend.app.api.routes.health import router as health_router
+from backend.app.api.routes.orders import router as orders_router
+from backend.app.api.routes.profile import router as profile_router
+from backend.app.api.routes.restaurants import router as restaurants_router
 from backend.app.core.config import get_settings
 from backend.app.db.database import dispose_db_engine
 
@@ -28,6 +35,13 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     application.include_router(health_router)
+    application.include_router(auth_router)
+    application.include_router(profile_router)
+    application.include_router(eval_router)
+    application.include_router(restaurants_router)
+    application.include_router(dishes_router)
+    application.include_router(cart_router)
+    application.include_router(orders_router)
     return application
 
 

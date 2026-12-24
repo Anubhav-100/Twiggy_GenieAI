@@ -3,12 +3,12 @@
 Update this file after each completed task or phase. Do not mark work complete unless it has been implemented and tested.
 
 ## Current status
-- **Current phase:** Phase 1 — Commerce Backend API Development
-- **Current task:** 3.1–3.14 — Dataset Integration (validation, async loading, and idempotent seeding) (`COMPLETED`)
-- **Next task:** 4.1 — Implement password hashing utilities
+- **Current phase:** Phase 2 — MCP Server Development (`COMPLETED`)
+- **Current task:** Phase 2, Tasks 1.1–4.8 — FastMCP Streamable HTTP `/mcp` server, bearer auth, and all 8 async tools (`COMPLETED`)
+- **Next task:** Phase 3, Task 1.1 — Create the agent module
 
 ### Canonical 5-Phase Tracker
-- [ ] **Phase 1** — Commerce Backend API Development (`IN_PROGRESS`)
+- [x] **Phase 1** — Commerce Backend API Development (`COMPLETED`)
   - [x] **1.1** Inspect the existing repository and project structure (`COMPLETED`)
   - [x] **1.2** Read the project brief and dataset documentation (`COMPLETED`)
   - [x] **1.3** Create the backend project structure (`COMPLETED`)
@@ -27,8 +27,20 @@ Update this file after each completed task or phase. Do not mark work complete u
   - [x] **2.13** Generate and apply initial Alembic migration (`9f6affe60be3_initial_schema`) (`COMPLETED`)
   - [x] **2.14** Test asynchronous database connectivity and model relationships (`COMPLETED`)
   - [x] **3.1–3.14** Dataset Integration (JSON/CSV validation, ID preservation, async loading, and idempotent seeding) (`COMPLETED`)
-  - [ ] **4.1** Implement password hashing utilities (`NOT_STARTED`)
-- [ ] **Phase 2** — MCP Server Development (`NOT_STARTED`)
+  - [x] **4.1–4.12** Authentication Development (Argon2id hashing, JWT, signup, login, `get_current_user`) (`COMPLETED`)
+  - [x] **5.1–5.9** User Profile Development (`GET /api/me`, `PATCH /api/me/profile`, isolation) (`COMPLETED`)
+  - [x] **6.1–6.7** Evaluation Token Development (`POST /api/eval/token` contract & auth) (`COMPLETED`)
+  - [x] **7.1–7.14** Restaurant API Development (`GET /api/restaurants`, `GET /api/restaurants/{id}`, filters, search) (`COMPLETED`)
+  - [x] **8.1–8.11** Menu API Development (`GET /api/restaurants/{id}/menu`, `GET /api/dishes/{id}`, diet/allergen/spice/price filters) (`COMPLETED`)
+  - [x] **9.1–9.14** Cart API Development (single-restaurant cart CRUD, guardrails, ownership isolation) (`COMPLETED`)
+  - [x] **10.1–10.6** Delivery ETA Development (Haversine distance + 25 km/h travel formula + prep time) (`COMPLETED`)
+  - [x] **11.1–11.12** Order API Development (`preview`, `place`, confirmation security, >₹2,000 re-confirmation, history, tracking, cancel) (`COMPLETED`)
+  - [x] **12.1–12.10** Order Lifecycle Simulator (`PLACED -> ACCEPTED -> PREPARING -> OUT_FOR_DELIVERY -> DELIVERED`) (`COMPLETED`)
+- [x] **Phase 2** — MCP Server Development (`COMPLETED`)
+  - [x] **1.1–1.7** MCP Server Foundation (`mcp_server/server.py`, `fastmcp 4.2.11`, Streamable HTTP `/mcp`) (`COMPLETED`)
+  - [x] **2.1–2.8** Bearer Authentication & User Context (`BearerAuthMiddleware`, `get_request_bearer_token`) (`COMPLETED`)
+  - [x] **3.1–3.48** All 8 Async MCP Tools (`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`) (`COMPLETED`)
+  - [x] **4.1–4.8** MCP Integration & Verification (`fastmcp.Client` over `StreamableHttpTransport`, auth & confirmation security) (`COMPLETED`)
 - [ ] **Phase 3** — Agent Development (`NOT_STARTED`)
 - [ ] **Phase 4** — Frontend Development (`NOT_STARTED`)
 - [ ] **Phase 5** — Evaluation and Tests (`NOT_STARTED`)
@@ -53,6 +65,8 @@ Update this file after each completed task or phase. Do not mark work complete u
 | 2026-12-24 | Phase 1, Task 2.3 | Created `backend/app/db/base.py` (`Base(AsyncAttrs, DeclarativeBase)` with `NAMING_CONVENTION`), added `get_engine_pool_kwargs()` and `dispose_db_engine()` in `backend/app/db/database.py`, wired `lifespan` cleanup in `backend/app/main.py`, and added `backend/tests/test_sqlalchemy_base.py` | `.venv\Scripts\python.exe -m pytest backend/tests -v` passed: `12 passed, 1 warning in 2.41s` | COMPLETED |
 | 2026-12-24 | Phase 1, Tasks 2.4–2.14 | Initialized async Alembic (`alembic.ini`, `backend/alembic/env.py`), created all models (`user.py`, `restaurant.py`, `dish.py`, `cart.py`, `order.py`, `__init__.py`), generated and applied `9f6affe60be3_initial_schema.py`, and added `backend/tests/test_models.py` | `alembic upgrade head` succeeded; `.venv\Scripts\python.exe -m pytest backend/tests -v` passed: `14 passed, 1 warning in 2.67s` | COMPLETED |
 | 2026-12-24 | Phase 1, Tasks 3.1–3.14 | Created `backend/app/db/seed.py` (JSON/CSV parity validation, ID/FK validation, async `seed_restaurants`, `seed_dishes`, idempotent `seed_database`, and CLI) and `backend/tests/test_seed.py` | CLI seeded `+120` restaurants / `+3000` dishes on first run and `+0`/`+0` on second run; `.venv\Scripts\python.exe -m pytest backend/tests -v` passed: `17 passed, 1 warning in 4.23s` | COMPLETED |
+| 2026-12-24 | Phase 1, Tasks 4.1–12.10 | Implemented `security.py`, `deps.py`, `guardrails.py`, `eta.py`, `order_lifecycle.py`, schemas (`auth.py`, `restaurant.py`, `commerce.py`), routes (`auth.py`, `profile.py`, `eval.py`, `restaurants.py`, `dishes.py`, `cart.py`, `orders.py`), wired `main.py`, and added async integration tests | `.venv\Scripts\python.exe -m pytest backend/tests -v` passed: `28 passed, 1 warning in 4.95s` | COMPLETED |
+| 2026-12-24 | Phase 2, Tasks 1.1–4.8 | Installed `fastmcp==4.2.11`; created `mcp_server/` (`auth/bearer.py`, `client.py`, `schemas/tools.py`, `tools/commerce.py`, `server.py`) exposing all 8 async tools over Streamable HTTP `/mcp` with bearer auth; added `mcp_server/tests/test_mcp_server.py` | `.venv\Scripts\python.exe -m pytest backend/tests mcp_server/tests -v` passed: `30 passed in 9.54s` | COMPLETED |
 
 ## Verified dataset caveats
 - README states restaurant `price_band` 1–4; actual data contains 1–3.
