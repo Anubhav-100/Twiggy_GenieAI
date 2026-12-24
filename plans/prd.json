@@ -35,7 +35,7 @@
       "id": "P3-S6",
       "title": "Multi-turn cart management, contextual references, and thread memory",
       "phase_tasks": ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "P3-S7",

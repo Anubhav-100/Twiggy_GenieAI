@@ -6,3 +6,4 @@ Initialized from twiggy_docs/PROGRESS.md (Phases 1 and 2 completed; 30 tests pas
 - [P3-S3] Implemented AgentState, system prompt builder, async assistant/tools workflow nodes with structured state tracking, conditional tool routing, and AsyncSqliteSaver checkpointer. 6 tests passed.
 - [P3-S4] Added async verified profile loader (GET /api/me) and deterministic constraint extractor (supporting diet strictness, allergens, budget/default_budget, ETA, spice, quantity, and ambiguity detection). 2 new tests passed (8 total).
 - [P3-S5] Implemented constraint-aware restaurant search, description stripping, and menu eligibility filtering (diet, allergens, fail-closed missing allergens, spice, budget) in agent/recommendations.py. 2 tests passed.
+- [P3-S6] Implemented agent/cart_manager.py for contextual item resolution ('it', 'the paneer'), additive quantity updates via MCP, less-spicy replacement lookup, and multi-turn thread memory with AsyncSqliteSaver. 2 tests passed.
