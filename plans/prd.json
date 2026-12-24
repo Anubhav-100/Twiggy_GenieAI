@@ -53,7 +53,7 @@
       "id": "P3-S9",
       "title": "Agent async SSE streaming endpoint (agent/main.py) and Phase 3 docs/progress sync",
       "phase_tasks": ["Phase 3 Completion"],
-      "passes": false
+      "passes": true
     }
   ]
 }

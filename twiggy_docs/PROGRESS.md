@@ -3,9 +3,9 @@
 Update this file after each completed task or phase. Do not mark work complete unless it has been implemented and tested.
 
 ## Current status
-- **Current phase:** Phase 2 — MCP Server Development (`COMPLETED`)
-- **Current task:** Phase 2, Tasks 1.1–4.8 — FastMCP Streamable HTTP `/mcp` server, bearer auth, and all 8 async tools (`COMPLETED`)
-- **Next task:** Phase 3, Task 1.1 — Create the agent module
+- **Current phase:** Phase 3 — Agent Development (`COMPLETED`)
+- **Current task:** Phase 3, Tasks 1.1–9.7 — LangGraph async agent, MCP client integration, constraint extraction, recommendations, multi-turn cart & memory, confirmation, guardrails, and SSE chat API (`COMPLETED`)
+- **Next task:** Phase 4, Task 1.1 — Initialize the React frontend project
 
 ### Canonical 5-Phase Tracker
 - [x] **Phase 1** — Commerce Backend API Development (`COMPLETED`)
@@ -41,7 +41,15 @@ Update this file after each completed task or phase. Do not mark work complete u
   - [x] **2.1–2.8** Bearer Authentication & User Context (`BearerAuthMiddleware`, `get_request_bearer_token`) (`COMPLETED`)
   - [x] **3.1–3.48** All 8 Async MCP Tools (`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`) (`COMPLETED`)
   - [x] **4.1–4.8** MCP Integration & Verification (`fastmcp.Client` over `StreamableHttpTransport`, auth & confirmation security) (`COMPLETED`)
-- [ ] **Phase 3** — Agent Development (`NOT_STARTED`)
+- [x] **Phase 3** — Agent Development (`COMPLETED`)
+  - [x] **1.1–1.6** Agent Foundation (`agent/config.py`, `agent/llm.py`, LangGraph + Gemini/Groq async config) (`COMPLETED`)
+  - [x] **2.1–2.6** MCP Client Integration (`agent/mcp_client.py`, `TwiggyMcpClient`, 8 `StructuredTool` adapters, error handling) (`COMPLETED`)
+  - [x] **3.1–3.8** Agent State & Workflow (`agent/state/schema.py`, `agent/nodes/workflow.py`, `agent/graph/builder.py`, `AsyncSqliteSaver`) (`COMPLETED`)
+  - [x] **4.1–4.9** Intent & Constraint Extraction + Verified Profile (`agent/profile.py`, `agent/constraints.py`) (`COMPLETED`)
+  - [x] **5.1–5.7** Restaurant Recommendation & Menu Filtering (`agent/recommendations.py`) (`COMPLETED`)
+  - [x] **6.1–7.7** Multi-Turn Cart Management & Thread Memory (`agent/cart_manager.py`, `AsyncSqliteSaver` memory) (`COMPLETED`)
+  - [x] **8.1–8.9** Clarification, Order Preview, & Explicit Confirmation (`agent/confirmation.py`) (`COMPLETED`)
+  - [x] **9.1–9.7** Agent Guardrails & Prompt-Injection Defense (`agent/guardrails.py`, `agent/main.py` SSE API) (`COMPLETED`)
 - [ ] **Phase 4** — Frontend Development (`NOT_STARTED`)
 - [ ] **Phase 5** — Evaluation and Tests (`NOT_STARTED`)
 
@@ -67,6 +75,7 @@ Update this file after each completed task or phase. Do not mark work complete u
 | 2026-12-24 | Phase 1, Tasks 3.1–3.14 | Created `backend/app/db/seed.py` (JSON/CSV parity validation, ID/FK validation, async `seed_restaurants`, `seed_dishes`, idempotent `seed_database`, and CLI) and `backend/tests/test_seed.py` | CLI seeded `+120` restaurants / `+3000` dishes on first run and `+0`/`+0` on second run; `.venv\Scripts\python.exe -m pytest backend/tests -v` passed: `17 passed, 1 warning in 4.23s` | COMPLETED |
 | 2026-12-24 | Phase 1, Tasks 4.1–12.10 | Implemented `security.py`, `deps.py`, `guardrails.py`, `eta.py`, `order_lifecycle.py`, schemas (`auth.py`, `restaurant.py`, `commerce.py`), routes (`auth.py`, `profile.py`, `eval.py`, `restaurants.py`, `dishes.py`, `cart.py`, `orders.py`), wired `main.py`, and added async integration tests | `.venv\Scripts\python.exe -m pytest backend/tests -v` passed: `28 passed, 1 warning in 4.95s` | COMPLETED |
 | 2026-12-24 | Phase 2, Tasks 1.1–4.8 | Installed `fastmcp==4.2.11`; created `mcp_server/` (`auth/bearer.py`, `client.py`, `schemas/tools.py`, `tools/commerce.py`, `server.py`) exposing all 8 async tools over Streamable HTTP `/mcp` with bearer auth; added `mcp_server/tests/test_mcp_server.py` | `.venv\Scripts\python.exe -m pytest backend/tests mcp_server/tests -v` passed: `30 passed in 9.54s` | COMPLETED |
+| 2026-12-24 | Phase 3, Tasks 1.1–9.7 | Installed `langgraph`, `langchain-core`, `langchain-google-genai`, `langchain-groq`, `langgraph-checkpoint-sqlite`; created `agent/` (`config.py`, `llm.py`, `mcp_client.py`, `state/schema.py`, `prompts/system.py`, `nodes/workflow.py`, `graph/builder.py`, `profile.py`, `constraints.py`, `recommendations.py`, `cart_manager.py`, `confirmation.py`, `guardrails.py`, `main.py` SSE API) | `.venv\Scripts\python.exe -m pytest backend/tests mcp_server/tests agent/tests -v` passed: `47 passed in 26.34s` | COMPLETED |
 
 ## Verified dataset caveats
 - README states restaurant `price_band` 1–4; actual data contains 1–3.
