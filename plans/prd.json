@@ -47,7 +47,7 @@
       "id": "P3-S8",
       "title": "Agent guardrails, ₹2,000 re-confirmation rule, and prompt-injection defense",
       "phase_tasks": ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "P3-S9",

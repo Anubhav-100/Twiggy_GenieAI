@@ -8,6 +8,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langchain_core.tools import BaseTool
 
+from agent.guardrails import sanitize_tool_payload_for_model, validate_tool_call_guardrails
 from agent.prompts.system import build_system_context
 from agent.state.schema import AgentState
 
@@ -75,14 +76,27 @@ def make_tools_node(tools: Sequence[BaseTool]):
                 status = "error"
                 parsed = err
             else:
-                try:
-                    raw_result = await tool.ainvoke(tool_args)
-                    parsed = _parse_tool_output(raw_result)
-                    status = "error" if (parsed and parsed.get("error")) else "success"
-                except Exception as exc:
-                    parsed = {"error": True, "tool": tool_name, "detail": str(exc)}
+                allowed, block_reason = validate_tool_call_guardrails(tool_name, tool_args, state)
+                if not allowed:
+                    parsed = {
+                        "error": True,
+                        "tool": tool_name,
+                        "detail": block_reason or "Blocked by agent guardrail.",
+                    }
                     raw_result = json.dumps(parsed)
                     status = "error"
+                else:
+                    try:
+                        raw_result = await tool.ainvoke(tool_args)
+                        parsed = _parse_tool_output(raw_result)
+                        if isinstance(parsed, dict):
+                            parsed = sanitize_tool_payload_for_model(tool_name, parsed)
+                            raw_result = json.dumps(parsed, ensure_ascii=False)
+                        status = "error" if (parsed and parsed.get("error")) else "success"
+                    except Exception as exc:
+                        parsed = {"error": True, "tool": tool_name, "detail": str(exc)}
+                        raw_result = json.dumps(parsed)
+                        status = "error"
 
             content_str = raw_result if isinstance(raw_result, str) else json.dumps(raw_result)
             new_messages.append(
