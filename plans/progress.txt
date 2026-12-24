@@ -3,3 +3,4 @@ Initialized from twiggy_docs/PROGRESS.md (Phases 1 and 2 completed; 30 tests pas
 
 - [P3-S1] Installed langgraph, langchain-core, langchain-google-genai, langchain-groq, langgraph-checkpoint-sqlite; created agent/ package, AgentSettings, LLM factory (Gemini/Groq), basic async LangGraph workflow, and .env.example updates. 3 tests passed.
 - [P3-S2] Built TwiggyMcpClient with StreamableHttpTransport, bearer auth, async tool discovery, StructuredTool adapters for all 8 tools, and structured ToolError handling; fixed FastMCP input_schema deprecation warning. 2 tests passed.
+- [P3-S3] Implemented AgentState, system prompt builder, async assistant/tools workflow nodes with structured state tracking, conditional tool routing, and AsyncSqliteSaver checkpointer. 6 tests passed.
