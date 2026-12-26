@@ -29,7 +29,7 @@
       "id": "P4-S5",
       "title": "Live CartPanel with items, quantities, prices, total, and backend refresh",
       "phase_tasks": ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "P4-S6",
