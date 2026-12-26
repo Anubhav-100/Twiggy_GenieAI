@@ -16,3 +16,4 @@ Starting Phase 4 with React + TypeScript + Vite + Tailwind CSS + Vitest in front
 - [P4-S1] Initialized React + TypeScript + Vite + Tailwind CSS + Vitest frontend in frontend/; added .env.example, config.ts, App.tsx layout. Vitest (1 passed) and production build succeeded.
 - [P4-S2] Built ChatMessageBubble and ChatPanel components with user/assistant styling, sample prompts, loading indicator, and input form. 3 Vitest tests passed.
 - [P4-S3] Added CORSMiddleware to backend/app/main.py, typed commerce/tool interfaces, async fetch API client + SSE ReadableStream parser (client.ts), and AuthBar component. 4 Vitest tests + 2 backend tests passed.
+- [P4-S4] Built ToolCallTrace component with success/error badges, arguments, and readable result summaries. 6 Vitest tests passed.
