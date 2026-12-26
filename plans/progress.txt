@@ -14,3 +14,4 @@ Initialized from twiggy_docs/PROGRESS.md (Phases 1 and 2 completed; 30 tests pas
 # Ralph Loop Progress — Phase 4 (Frontend Development)
 Starting Phase 4 with React + TypeScript + Vite + Tailwind CSS + Vitest in frontend/.
 - [P4-S1] Initialized React + TypeScript + Vite + Tailwind CSS + Vitest frontend in frontend/; added .env.example, config.ts, App.tsx layout. Vitest (1 passed) and production build succeeded.
+- [P4-S2] Built ChatMessageBubble and ChatPanel components with user/assistant styling, sample prompts, loading indicator, and input form. 3 Vitest tests passed.
