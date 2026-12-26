@@ -35,7 +35,7 @@
       "id": "P4-S6",
       "title": "OrderPreview component, delivery ETA, and explicit confirmation workflow",
       "phase_tasks": ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "P4-S7",
