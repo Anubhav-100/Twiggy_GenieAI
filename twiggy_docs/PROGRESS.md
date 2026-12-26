@@ -3,9 +3,9 @@
 Update this file after each completed task or phase. Do not mark work complete unless it has been implemented and tested.
 
 ## Current status
-- **Current phase:** Phase 3 — Agent Development (`COMPLETED`)
-- **Current task:** Phase 3, Tasks 1.1–9.7 — LangGraph async agent, MCP client integration, constraint extraction, recommendations, multi-turn cart & memory, confirmation, guardrails, and SSE chat API (`COMPLETED`)
-- **Next task:** Phase 4, Task 1.1 — Initialize the React frontend project
+- **Current phase:** Phase 4 — Frontend Development (`COMPLETED`)
+- **Current task:** Phase 4, Tasks 1.1–8.4 — React + TypeScript + Vite + Tailwind frontend, SSE chat streaming, live tool trace, cart sync, order preview/confirmation, and order tracking (`COMPLETED`)
+- **Next task:** Phase 5, Task 1.1 — Evaluation and Tests
 
 ### Canonical 5-Phase Tracker
 - [x] **Phase 1** — Commerce Backend API Development (`COMPLETED`)
@@ -50,7 +50,15 @@ Update this file after each completed task or phase. Do not mark work complete u
   - [x] **6.1–7.7** Multi-Turn Cart Management & Thread Memory (`agent/cart_manager.py`, `AsyncSqliteSaver` memory) (`COMPLETED`)
   - [x] **8.1–8.9** Clarification, Order Preview, & Explicit Confirmation (`agent/confirmation.py`) (`COMPLETED`)
   - [x] **9.1–9.7** Agent Guardrails & Prompt-Injection Defense (`agent/guardrails.py`, `agent/main.py` SSE API) (`COMPLETED`)
-- [ ] **Phase 4** — Frontend Development (`NOT_STARTED`)
+- [x] **Phase 4** — Frontend Development (`COMPLETED`)
+  - [x] **1.1–1.7** Frontend Foundation (`frontend/` React + TypeScript + Vite + Tailwind + Vitest) (`COMPLETED`)
+  - [x] **2.1–2.8** Chat Interface (`ChatPanel.tsx`, `ChatMessageBubble.tsx`, loading indicators) (`COMPLETED`)
+  - [x] **3.1–3.6** Backend & Agent Integration (`client.ts` async `fetch` + SSE `ReadableStream`, `AuthBar.tsx`, Commerce API CORS) (`COMPLETED`)
+  - [x] **4.1–4.6** Tool Visualization (`ToolCallTrace.tsx`) (`COMPLETED`)
+  - [x] **5.1–5.7** Cart Interface (`CartPanel.tsx` with backend refresh & item controls) (`COMPLETED`)
+  - [x] **6.1–6.7** Order Preview & Confirmation (`OrderPreviewCard.tsx` with ETA & >₹2,000 re-confirmation) (`COMPLETED`)
+  - [x] **7.1–7.5** Order Tracking (`OrderStatusPanel.tsx` with lifecycle stepper & auto-polling) (`COMPLETED`)
+  - [x] **8.1–8.4** Integration & Polish (`App.tsx` global error banner, empty states, responsive layout) (`COMPLETED`)
 - [ ] **Phase 5** — Evaluation and Tests (`NOT_STARTED`)
 
 ## Latest work log
@@ -76,6 +84,7 @@ Update this file after each completed task or phase. Do not mark work complete u
 | 2026-12-24 | Phase 1, Tasks 4.1–12.10 | Implemented `security.py`, `deps.py`, `guardrails.py`, `eta.py`, `order_lifecycle.py`, schemas (`auth.py`, `restaurant.py`, `commerce.py`), routes (`auth.py`, `profile.py`, `eval.py`, `restaurants.py`, `dishes.py`, `cart.py`, `orders.py`), wired `main.py`, and added async integration tests | `.venv\Scripts\python.exe -m pytest backend/tests -v` passed: `28 passed, 1 warning in 4.95s` | COMPLETED |
 | 2026-12-24 | Phase 2, Tasks 1.1–4.8 | Installed `fastmcp==4.2.11`; created `mcp_server/` (`auth/bearer.py`, `client.py`, `schemas/tools.py`, `tools/commerce.py`, `server.py`) exposing all 8 async tools over Streamable HTTP `/mcp` with bearer auth; added `mcp_server/tests/test_mcp_server.py` | `.venv\Scripts\python.exe -m pytest backend/tests mcp_server/tests -v` passed: `30 passed in 9.54s` | COMPLETED |
 | 2026-12-24 | Phase 3, Tasks 1.1–9.7 | Installed `langgraph`, `langchain-core`, `langchain-google-genai`, `langchain-groq`, `langgraph-checkpoint-sqlite`; created `agent/` (`config.py`, `llm.py`, `mcp_client.py`, `state/schema.py`, `prompts/system.py`, `nodes/workflow.py`, `graph/builder.py`, `profile.py`, `constraints.py`, `recommendations.py`, `cart_manager.py`, `confirmation.py`, `guardrails.py`, `main.py` SSE API) | `.venv\Scripts\python.exe -m pytest backend/tests mcp_server/tests agent/tests -v` passed: `47 passed in 26.34s` | COMPLETED |
+| 2026-12-27 | Phase 4, Tasks 1.1–8.4 | Created React + TypeScript + Vite + Tailwind frontend in `frontend/` (`AuthBar`, `ChatPanel`, `ChatMessageBubble`, `ToolCallTrace`, `CartPanel`, `OrderPreviewCard`, `OrderStatusPanel`, `api/client.ts` SSE consumer, `App.tsx`) and added CORS to `backend/app/main.py` | `npm test` (`13 passed`), `npm run build` (`vite build` succeeded) | COMPLETED |
 
 ## Verified dataset caveats
 - README states restaurant `price_band` 1–4; actual data contains 1–3.

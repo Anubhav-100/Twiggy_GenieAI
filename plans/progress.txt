@@ -20,3 +20,4 @@ Starting Phase 4 with React + TypeScript + Vite + Tailwind CSS + Vitest in front
 - [P4-S5] Built CartPanel with itemized quantities, unit/line prices, subtotal, quantity controls, backend refresh, and preview trigger. 8 Vitest tests passed.
 - [P4-S6] Built OrderPreviewCard with itemized totals, ETA, explicit confirmation button, and >₹2,000 high-value re-confirmation checkbox. 10 Vitest tests passed.
 - [P4-S7] Built OrderStatusPanel with 5-step lifecycle progress bar, auto-refresh polling, cancel (PLACED/ACCEPTED), and advance simulation. 12 Vitest tests passed.
+- [P4-S8] Wired full App.tsx integration (AuthBar, ChatPanel, CartPanel, OrderPreviewCard, OrderStatusPanel, ToolCallTrace), global dismissible error banner, responsive layout, and synced PROGRESS.md. 13 Vitest tests passed and production build succeeded.

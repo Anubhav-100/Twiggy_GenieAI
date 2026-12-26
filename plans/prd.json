@@ -47,7 +47,7 @@
       "id": "P4-S8",
       "title": "Global error handling, empty states, responsive layout, build check, and PROGRESS.md sync",
       "phase_tasks": ["8.1", "8.2", "8.3", "8.4"],
-      "passes": false
+      "passes": true
     }
   ]
 }
