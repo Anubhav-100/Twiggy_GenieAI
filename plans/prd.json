@@ -41,7 +41,7 @@
       "id": "P4-S7",
       "title": "OrderStatus tracking component with async polling and lifecycle display",
       "phase_tasks": ["7.1", "7.2", "7.3", "7.4", "7.5"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "P4-S8",
