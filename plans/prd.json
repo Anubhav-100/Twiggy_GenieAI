@@ -23,7 +23,7 @@
       "id": "P5-S4",
       "title": "Dockerfiles and docker-compose.yml for backend, MCP, agent, and frontend",
       "phase_tasks": ["7.5", "7.6"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "P5-S5",
