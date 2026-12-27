@@ -57,6 +57,21 @@ def _format_sse(event: str, data: dict[str, Any]) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
+def _extract_ai_text(content: Any) -> str:
+    """Normalize AIMessage.content (plain string or Gemini/Groq content-block list) to text."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                parts.append(str(block.get("text", "")))
+        return "".join(parts)
+    return str(content) if content is not None else ""
+
+
 def create_agent_app(
     model_factory: Callable[[], BaseChatModel] | None = None,
     mcp_client_factory: Callable[[str], TwiggyMcpClient] | None = None,
@@ -132,8 +147,10 @@ def create_agent_app(
         reply = ""
         for msg in reversed(result.get("messages", [])):
             if isinstance(msg, AIMessage) and msg.content:
-                reply = str(msg.content)
-                break
+                extracted = _extract_ai_text(msg.content)
+                if extracted:
+                    reply = extracted
+                    break
 
         return ChatResponse(
             thread_id=thread_id,
@@ -192,7 +209,9 @@ def create_agent_app(
                                 if node_name == "assistant":
                                     for msg in node_payload.get("messages", []):
                                         if isinstance(msg, AIMessage) and msg.content and not getattr(msg, "tool_calls", None):
-                                            yield _format_sse("message", {"content": str(msg.content)})
+                                            text = _extract_ai_text(msg.content)
+                                            if text:
+                                                yield _format_sse("message", {"content": text})
 
                 yield _format_sse("done", {"thread_id": thread_id})
             except Exception as exc:
