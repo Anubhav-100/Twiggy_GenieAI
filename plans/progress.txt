@@ -25,3 +25,4 @@ Starting Phase 4 with React + TypeScript + Vite + Tailwind CSS + Vitest in front
 # Ralph Loop Progress — Phase 5 (Evaluation and Tests)
 Starting Phase 5: security suite, 40-intent async evaluation runner, failure analysis & fixes, Dockerfiles, README.md, and final verification.
 - [P5-S1] Added backend/tests/test_security_suite.py testing all 8 prompt-injected restaurants (R007, R023, R041, R058, R077, R096, R111, R118), diet, allergen, closed restaurant, >₹2,000 re-confirmation, expired/replayed/wrong-user confirmations, and cross-user isolation. 2 tests passed.
+- [P5-S2] Built async evaluation runner (evaluations/runner.py, evaluations/run.py) and verified 5-intent smoke evaluation test passes with 0 constraint violations.
