@@ -109,6 +109,7 @@ class ExtractedConstraints(BaseModel):
     diet: Literal["veg", "jain", "eggetarian", "nonveg"] = "veg"
     allergens: list[str] = Field(default_factory=list)
     budget: int | None = None
+    budget_is_explicit: bool = False
     max_eta: int | None = None
     min_spice_level: int | None = None
     max_spice_level: int | None = None
@@ -167,6 +168,7 @@ def extract_constraints(
     text: str,
     profile: dict[str, Any] | None = None,
     prior: dict[str, Any] | None = None,
+    has_active_cart: bool = False,
 ) -> ExtractedConstraints:
     """Deterministically extract ordering constraints, merged safely with verified profile."""
     text_lower = text.lower().strip()
@@ -222,10 +224,13 @@ def extract_constraints(
         else prof.get("budget")
     )
     budget = prev.get("budget") if prev.get("budget") is not None else profile_budget
+    budget_is_explicit = bool(prev.get("budget_is_explicit", False))
     if m := re.search(r"(?:under|below|within|max|budget(?:\s+of)?)\s*(?:₹|rs\.?|inr)?\s*(\d{2,5})\b", text_lower):
         budget = int(m.group(1))
+        budget_is_explicit = True
     elif m := re.search(r"(?:₹|rs\.?)\s*(\d{2,5})\b", text_lower):
         budget = int(m.group(1))
+        budget_is_explicit = True
 
     # Delivery ETA
     max_eta = prev.get("max_eta")
@@ -260,10 +265,11 @@ def extract_constraints(
         if cand and cand not in {"something", "something nice", "food", "lunch", "dinner", "a", "an"}:
             dish_query = cand
 
-    # Ambiguity check: underspecified open-ended request with no dish, cuisine, or restaurant
+    # Ambiguity check: underspecified open-ended request or cart modification with no active cart
     vague_phrases = ("something nice", "anything", "surprise me", "hungry", "food please", "what should i eat")
-    has_specific_signal = any([cuisine, restaurant_query, dish_query, min_spice is not None, max_spice is not None, budget is not None])
-    is_ambiguous = (
+    has_specific_signal = any([cuisine, restaurant_query, dish_query, min_spice is not None, max_spice is not None, budget_is_explicit])
+    missing_cart_reference = intent == "modify_cart" and not has_active_cart and not prev
+    is_ambiguous = missing_cart_reference or (
         intent == "order"
         and (any(v in text_lower for v in vague_phrases) or not has_specific_signal)
         and not restaurant_query
@@ -280,6 +286,7 @@ def extract_constraints(
         diet=diet,
         allergens=allergens,
         budget=budget,
+        budget_is_explicit=budget_is_explicit,
         max_eta=max_eta,
         min_spice_level=min_spice,
         max_spice_level=max_spice,

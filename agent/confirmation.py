@@ -43,6 +43,8 @@ def build_clarification_question(constraints: ExtractedConstraints) -> str | Non
     """Return a single concise clarifying question when the request is ambiguous."""
     if not constraints.is_ambiguous:
         return None
+    if constraints.intent == "modify_cart":
+        return "Your cart is currently empty — which dish would you like to order?"
     city = constraints.city or "your city"
     return (
         f"What cuisine or dish are you in the mood for in {city}, "

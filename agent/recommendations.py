@@ -43,7 +43,12 @@ def is_dish_eligible_for_constraints(
 
     price = dish.get("price")
     qty = constraints.quantity or 1
-    if constraints.budget is not None and price is not None and (price * qty) > constraints.budget:
+    if (
+        constraints.budget is not None
+        and price is not None
+        and (constraints.budget_is_explicit or qty == 1)
+        and (price * qty) > constraints.budget
+    ):
         return False, f"Line total ₹{price * qty} exceeds budget ₹{constraints.budget}"
 
     return True, None

@@ -110,6 +110,11 @@ class EvaluationPolicyChatModel(BaseChatModel):
                     ]
                 )
 
+            max_price_filter = (
+                self.constraints.budget
+                if (self.constraints.budget_is_explicit or (self.constraints.quantity or 1) == 1)
+                else None
+            )
             self.menu_queue = [r["id"] for r in restaurants[:5]]
             if self.menu_queue:
                 next_rest = self.menu_queue.pop(0)
@@ -126,7 +131,7 @@ class EvaluationPolicyChatModel(BaseChatModel):
                                             "restaurant_id": next_rest,
                                             "diet": self.constraints.diet,
                                             "max_spice_level": self.constraints.max_spice_level,
-                                            "max_price": self.constraints.budget,
+                                            "max_price": max_price_filter,
                                             "exclude_allergens": self.constraints.allergens or None,
                                         },
                                     }
@@ -162,6 +167,11 @@ class EvaluationPolicyChatModel(BaseChatModel):
 
             if not eligible and self.menu_queue:
                 next_rest = self.menu_queue.pop(0)
+                max_price_filter = (
+                    self.constraints.budget
+                    if (self.constraints.budget_is_explicit or (self.constraints.quantity or 1) == 1)
+                    else None
+                )
                 return ChatResult(
                     generations=[
                         ChatGeneration(
@@ -175,7 +185,7 @@ class EvaluationPolicyChatModel(BaseChatModel):
                                             "restaurant_id": next_rest,
                                             "diet": self.constraints.diet,
                                             "max_spice_level": self.constraints.max_spice_level,
-                                            "max_price": self.constraints.budget,
+                                            "max_price": max_price_filter,
                                             "exclude_allergens": self.constraints.allergens or None,
                                         },
                                     }
