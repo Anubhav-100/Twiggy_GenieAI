@@ -5,10 +5,12 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from agent.main import create_agent_app
+from backend.app.core.config import get_settings
 from backend.app.db.database import dispose_db_engine
 from backend.app.main import create_app as create_backend_app
 from mcp_server.server import create_mcp_http_app
@@ -30,6 +32,15 @@ def create_gateway_app() -> FastAPI:
         title="Twiggy Genie Unified App",
         version="0.1.0",
         lifespan=lifespan,
+    )
+    settings = get_settings()
+    origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+    gateway.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials="*" not in origins,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
 
     # Copy REST routes from backend and agent onto the unified gateway
