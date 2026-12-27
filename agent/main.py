@@ -14,7 +14,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, HumanMessage
 from pydantic import BaseModel, Field
 
-from agent.config import get_agent_settings
+from agent.config import configure_langsmith, get_agent_settings
 from agent.constraints import extract_constraints
 from agent.graph.builder import build_genie_graph, create_async_checkpointer
 from agent.llm import create_chat_model
@@ -85,6 +85,7 @@ def create_agent_app(
         description="LangGraph + MCP streaming agent API for Twiggy Genie.",
     )
     agent_settings = get_agent_settings()
+    configure_langsmith(agent_settings)
     origins = [o.strip() for o in agent_settings.cors_origins.split(",") if o.strip()]
     application.add_middleware(
         CORSMiddleware,

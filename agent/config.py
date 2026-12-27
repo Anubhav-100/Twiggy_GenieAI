@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from typing import Literal
 
@@ -33,6 +34,7 @@ class AgentSettings(BaseSettings):
 
     langsmith_api_key: str = ""
     langsmith_tracing: bool = False
+    langsmith_project: str = "twiggy-genie"
 
     def resolved_model_name(self) -> str:
         """Return configured model name or a sensible provider default."""
@@ -55,3 +57,19 @@ class AgentSettings(BaseSettings):
 def get_agent_settings() -> AgentSettings:
     """Return a cached AgentSettings instance."""
     return AgentSettings()
+
+
+def configure_langsmith(settings: AgentSettings | None = None) -> bool:
+    """Export LangSmith settings to os.environ so LangGraph/LangChain tracers pick them up."""
+    cfg = settings or get_agent_settings()
+    if cfg.langsmith_tracing and cfg.langsmith_api_key.strip():
+        api_key = cfg.langsmith_api_key.strip()
+        project = cfg.langsmith_project.strip() or "twiggy-genie"
+        os.environ.setdefault("LANGSMITH_TRACING", "true")
+        os.environ.setdefault("LANGSMITH_API_KEY", api_key)
+        os.environ.setdefault("LANGSMITH_PROJECT", project)
+        os.environ.setdefault("LANGCHAIN_TRACING_V2", "true")
+        os.environ.setdefault("LANGCHAIN_API_KEY", api_key)
+        os.environ.setdefault("LANGCHAIN_PROJECT", project)
+        return True
+    return False
