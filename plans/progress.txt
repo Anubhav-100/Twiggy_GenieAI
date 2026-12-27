@@ -29,3 +29,4 @@ Starting Phase 5: security suite, 40-intent async evaluation runner, failure ana
 - [P5-S3] Executed all 40 intents (baseline 34/40: identified Intent #5 default_budget blocking bulk orders and Intents #11/#18/#25/#32/#39 empty-cart 'make it two' ambiguity); fixed in agent/constraints.py, agent/recommendations.py, agent/confirmation.py; re-ran all 40 intents -> 40/40 passed (100.0%), 0 constraint violations, 3.05 avg tool calls, 200.69ms mean latency.
 - [P5-S4] Created Dockerfile.python, frontend/Dockerfile, and docker-compose.yml; verified with `docker compose config -q`.
 - [P5-S5] Updated README.md with architecture, setup, /api/eval/token usage, MCP connection config, test commands, and real measured 40-intent evaluation results.
+- [P5-S6] Full Python suite (50 passed), frontend Vitest (13 passed) + production build succeeded, and twiggy_docs/PROGRESS.md synced to Phase 5 COMPLETED.

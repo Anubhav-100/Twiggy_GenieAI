@@ -3,9 +3,9 @@
 Update this file after each completed task or phase. Do not mark work complete unless it has been implemented and tested.
 
 ## Current status
-- **Current phase:** Phase 4 — Frontend Development (`COMPLETED`)
-- **Current task:** Phase 4, Tasks 1.1–8.4 — React + TypeScript + Vite + Tailwind frontend, SSE chat streaming, live tool trace, cart sync, order preview/confirmation, and order tracking (`COMPLETED`)
-- **Next task:** Phase 5, Task 1.1 — Evaluation and Tests
+- **Current phase:** Phase 5 — Evaluation and Tests (`COMPLETED`)
+- **Current task:** Phase 5, Tasks 1.1–7.18 — Security regression suite, 40-intent async evaluation runner, Dockerfiles, README.md, and final full-stack verification (`COMPLETED`)
+- **Next task:** Project complete (`ALL_PHASES_COMPLETED`)
 
 ### Canonical 5-Phase Tracker
 - [x] **Phase 1** — Commerce Backend API Development (`COMPLETED`)
@@ -59,7 +59,11 @@ Update this file after each completed task or phase. Do not mark work complete u
   - [x] **6.1–6.7** Order Preview & Confirmation (`OrderPreviewCard.tsx` with ETA & >₹2,000 re-confirmation) (`COMPLETED`)
   - [x] **7.1–7.5** Order Tracking (`OrderStatusPanel.tsx` with lifecycle stepper & auto-polling) (`COMPLETED`)
   - [x] **8.1–8.4** Integration & Polish (`App.tsx` global error banner, empty states, responsive layout) (`COMPLETED`)
-- [ ] **Phase 5** — Evaluation and Tests (`NOT_STARTED`)
+- [x] **Phase 5** — Evaluation and Tests (`COMPLETED`)
+  - [x] **1.1–4.8** Backend, MCP, Agent, and Frontend Test Suites (`50` Python tests + `13` Vitest tests passing) (`COMPLETED`)
+  - [x] **5.1–5.10** Security & Guardrail Regression Suite (`backend/tests/test_security_suite.py` covering all 8 injected restaurants) (`COMPLETED`)
+  - [x] **6.1–6.17** 40-Intent Async Evaluation Runner (`evaluations/run.py`, `40/40` passing, `0` constraint violations, `3.05` avg tool calls) (`COMPLETED`)
+  - [x] **7.1–7.18** Dockerfiles, `docker-compose.yml`, `README.md`, and Final Full-Stack Verification (`COMPLETED`)
 
 ## Latest work log
 | Date | Phase/task | Changes | Tests and actual result | Status |
@@ -85,6 +89,7 @@ Update this file after each completed task or phase. Do not mark work complete u
 | 2026-12-24 | Phase 2, Tasks 1.1–4.8 | Installed `fastmcp==4.2.11`; created `mcp_server/` (`auth/bearer.py`, `client.py`, `schemas/tools.py`, `tools/commerce.py`, `server.py`) exposing all 8 async tools over Streamable HTTP `/mcp` with bearer auth; added `mcp_server/tests/test_mcp_server.py` | `.venv\Scripts\python.exe -m pytest backend/tests mcp_server/tests -v` passed: `30 passed in 9.54s` | COMPLETED |
 | 2026-12-24 | Phase 3, Tasks 1.1–9.7 | Installed `langgraph`, `langchain-core`, `langchain-google-genai`, `langchain-groq`, `langgraph-checkpoint-sqlite`; created `agent/` (`config.py`, `llm.py`, `mcp_client.py`, `state/schema.py`, `prompts/system.py`, `nodes/workflow.py`, `graph/builder.py`, `profile.py`, `constraints.py`, `recommendations.py`, `cart_manager.py`, `confirmation.py`, `guardrails.py`, `main.py` SSE API) | `.venv\Scripts\python.exe -m pytest backend/tests mcp_server/tests agent/tests -v` passed: `47 passed in 26.34s` | COMPLETED |
 | 2026-12-27 | Phase 4, Tasks 1.1–8.4 | Created React + TypeScript + Vite + Tailwind frontend in `frontend/` (`AuthBar`, `ChatPanel`, `ChatMessageBubble`, `ToolCallTrace`, `CartPanel`, `OrderPreviewCard`, `OrderStatusPanel`, `api/client.ts` SSE consumer, `App.tsx`) and added CORS to `backend/app/main.py` | `npm test` (`13 passed`), `npm run build` (`vite build` succeeded) | COMPLETED |
+| 2026-12-27 | Phase 5, Tasks 1.1–7.18 | Added `backend/tests/test_security_suite.py`, `evaluations/` async 40-intent runner, fixed bulk-order budget & empty-cart `"make it two"` ambiguity, added `Dockerfile.python`, `frontend/Dockerfile`, `docker-compose.yml`, and updated `README.md` | `python -m evaluations.run --limit 40` (`40/40 passed`, `0` violations); `pytest` (`50 passed`); `npm test` (`13 passed`); `vite build` succeeded | COMPLETED |
 
 ## Verified dataset caveats
 - README states restaurant `price_band` 1–4; actual data contains 1–3.
