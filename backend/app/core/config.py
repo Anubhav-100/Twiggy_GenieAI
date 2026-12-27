@@ -28,9 +28,13 @@ class Settings(BaseSettings):
     delivery_fee_inr: int = 0
     tax_rate: float = 0.0
 
-    # Service URLs
+    # Service URLs & CORS
     commerce_api_base_url: str = ""
     mcp_server_url: str = ""
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:3000,http://127.0.0.1:3000"
+    )
 
 
 @lru_cache

@@ -26,6 +26,10 @@ class AgentSettings(BaseSettings):
     commerce_api_base_url: str = ""
     mcp_server_url: str = ""
     agent_checkpoint_db: str = "twiggy_agent_checkpoints.db"
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:3000,http://127.0.0.1:3000"
+    )
 
     langsmith_api_key: str = ""
     langsmith_tracing: bool = False
