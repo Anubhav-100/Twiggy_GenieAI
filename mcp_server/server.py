@@ -23,11 +23,11 @@ def create_mcp_server(commerce_client: CommerceApiClient | None = None) -> FastM
     return mcp
 
 
-def create_mcp_http_app(mcp_server: FastMCP | None = None):
-    """Create the Streamable HTTP ASGI app mounted at /mcp with bearer authentication."""
+def create_mcp_http_app(mcp_server: FastMCP | None = None, path: str = "/mcp"):
+    """Create the Streamable HTTP ASGI app mounted at `path` with bearer authentication."""
     server = mcp_server or create_mcp_server()
     return server.http_app(
-        path="/mcp",
+        path=path,
         transport="streamable-http",
         stateless_http=True,
         middleware=[Middleware(BearerAuthMiddleware)],
