@@ -21,3 +21,7 @@ Starting Phase 4 with React + TypeScript + Vite + Tailwind CSS + Vitest in front
 - [P4-S6] Built OrderPreviewCard with itemized totals, ETA, explicit confirmation button, and >₹2,000 high-value re-confirmation checkbox. 10 Vitest tests passed.
 - [P4-S7] Built OrderStatusPanel with 5-step lifecycle progress bar, auto-refresh polling, cancel (PLACED/ACCEPTED), and advance simulation. 12 Vitest tests passed.
 - [P4-S8] Wired full App.tsx integration (AuthBar, ChatPanel, CartPanel, OrderPreviewCard, OrderStatusPanel, ToolCallTrace), global dismissible error banner, responsive layout, and synced PROGRESS.md. 13 Vitest tests passed and production build succeeded.
+
+# Ralph Loop Progress — Phase 5 (Evaluation and Tests)
+Starting Phase 5: security suite, 40-intent async evaluation runner, failure analysis & fixes, Dockerfiles, README.md, and final verification.
+- [P5-S1] Added backend/tests/test_security_suite.py testing all 8 prompt-injected restaurants (R007, R023, R041, R058, R077, R096, R111, R118), diet, allergen, closed restaurant, >₹2,000 re-confirmation, expired/replayed/wrong-user confirmations, and cross-user isolation. 2 tests passed.
