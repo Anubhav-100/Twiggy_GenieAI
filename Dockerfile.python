@@ -7,7 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN pip install --no-cache-dir uv
 
-COPY pyproject.toml uv.lock alembic.ini ./
+COPY pyproject.toml uv.lock alembic.ini README.md ./
 COPY backend ./backend
 COPY mcp_server ./mcp_server
 COPY agent ./agent
